@@ -63,6 +63,16 @@ enum Commands {
         #[arg(short, long, default_value = "48")]
         hours: i64,
     },
+    
+    /// Clean up old articles to save space
+    Cleanup {
+        /// Keep articles from last N days (default: 7)
+        #[arg(short, long, default_value = "7")]
+        keep_days: i64,
+    },
+    
+    /// Show database statistics
+    Stats,
 }
 
 fn get_db_path() -> PathBuf {
@@ -131,6 +141,13 @@ fn main() -> Result<()> {
             let clusterer = Clusterer::new(&db);
             clusterer.cluster_recent_articles(hours)?;
             println!("✓ Clustering complete");
+            
+            // Auto-cleanup old articles (keep 7 days)
+            println!("\nCleaning up old articles...");
+            let deleted = db.cleanup_old_articles(7)?;
+            if deleted > 0 {
+                println!("✓ Deleted {} old articles", deleted);
+            }
         }
         
         Commands::Digest { hours } => {
@@ -252,6 +269,24 @@ fn main() -> Result<()> {
                 println!("{}", article.url);
                 println!("Published: {}\n", article.published_at.format("%Y-%m-%d %H:%M"));
             }
+        }
+        
+        Commands::Cleanup { keep_days } => {
+            println!("Cleaning up articles older than {} days...", keep_days);
+            let deleted = db.cleanup_old_articles(keep_days)?;
+            println!("✓ Deleted {} articles", deleted);
+            
+            let (articles, clusters, size) = db.get_db_stats()?;
+            println!("\nRemaining: {} articles, {} clusters", articles, clusters);
+            println!("Database size: {:.2} MB", size as f64 / 1_024_000.0);
+        }
+        
+        Commands::Stats => {
+            let (articles, clusters, size) = db.get_db_stats()?;
+            println!("=== DATABASE STATS ===\n");
+            println!("Articles: {}", articles);
+            println!("Clusters: {}", clusters);
+            println!("Database size: {:.2} MB", size as f64 / 1_024_000.0);
         }
     }
 

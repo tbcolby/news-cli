@@ -42,6 +42,12 @@ news show 5             # Show cluster #5 with all sources
 news list               # See all recent articles by cluster
 ```
 
+### Manage Database
+```bash
+news stats              # Check database size
+news cleanup            # Delete old articles (keeps 7 days)
+```
+
 ## Quick Examples
 
 ### Morning Routine

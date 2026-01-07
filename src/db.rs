@@ -198,6 +198,49 @@ impl Database {
 
         Ok(articles)
     }
+    
+    pub fn cleanup_old_articles(&self, keep_days: i64) -> Result<usize> {
+        let cutoff = Utc::now() - chrono::Duration::days(keep_days);
+        
+        // Delete old clusters first (cascades won't work with our schema)
+        let deleted_clusters = self.conn.execute(
+            "DELETE FROM clusters WHERE created_at < ?1",
+            params![cutoff.to_rfc3339()],
+        )?;
+        
+        // Delete old articles
+        let deleted_articles = self.conn.execute(
+            "DELETE FROM articles WHERE published_at < ?1",
+            params![cutoff.to_rfc3339()],
+        )?;
+        
+        // Vacuum to reclaim space
+        self.conn.execute_batch("VACUUM")?;
+        
+        Ok(deleted_articles)
+    }
+    
+    pub fn get_db_stats(&self) -> Result<(usize, usize, i64)> {
+        let article_count: usize = self.conn.query_row(
+            "SELECT COUNT(*) FROM articles",
+            [],
+            |row| row.get(0),
+        )?;
+        
+        let cluster_count: usize = self.conn.query_row(
+            "SELECT COUNT(*) FROM clusters",
+            [],
+            |row| row.get(0),
+        )?;
+        
+        let db_size: i64 = self.conn.query_row(
+            "SELECT page_count * page_size FROM pragma_page_count(), pragma_page_size()",
+            [],
+            |row| row.get(0),
+        )?;
+        
+        Ok((article_count, cluster_count, db_size))
+    }
 }
 
 #[derive(Debug, Clone)]

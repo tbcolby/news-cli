@@ -88,6 +88,13 @@ news search "maduro"
 ```
 Quickly find articles by keyword. Case-insensitive search across titles.
 
+### 7. Database Management
+```bash
+news stats                    # Show database size and article count
+news cleanup --keep-days 3    # Delete articles older than 3 days
+```
+Automatic cleanup runs after every `fetch` (keeps 7 days by default).
+
 ## Typical Workflow
 
 ```bash
