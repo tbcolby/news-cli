@@ -80,6 +80,14 @@ news list --hours 48
 ```
 Lists all articles from last N hours, grouped by cluster.
 
+### 6. Search for Specific Topics
+```bash
+news search "epstein"
+news search "greenland" --hours 24
+news search "maduro"
+```
+Quickly find articles by keyword. Case-insensitive search across titles.
+
 ## Typical Workflow
 
 ```bash
@@ -90,6 +98,10 @@ news digest         # Read the digest
 
 # Deep dive on specific story
 news show 42        # View all angles + propaganda analysis
+
+# Track specific topics
+news search "epstein"     # Find all Epstein coverage
+news search "venezuela"   # Track Venezuela situation
 ```
 
 ## How It Works
