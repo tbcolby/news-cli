@@ -1,6 +1,6 @@
 # News Sources Configuration
-# bias: "left" | "center-left" | "center" | "center-right" | "right"
-# type: "mainstream" | "independent" | "state-media" | "wire-service"
+# bias: "left" | "center-left" | "center" | "center-right" | "right" | "far-left" | "far-right"
+# type: "mainstream" | "independent" | "state-media" | "wire-service" | "fringe"
 
 [[sources]]
 name = "Associated Press"
@@ -110,3 +110,77 @@ url = "https://www.commondreams.org/feeds/feed.rss"
 bias = "left"
 type = "independent"
 country = "US"
+
+# === FRINGE SOURCES (Sometimes break stories, mostly garbage) ===
+
+[[sources]]
+name = "Breitbart"
+url = "https://feeds.feedburner.com/breitbart"
+bias = "far-right"
+type = "fringe"
+country = "US"
+note = "Far-right perspective; occasionally breaks conservative stories"
+
+[[sources]]
+name = "Gateway Pundit"
+url = "https://www.thegatewaypundit.com/feed/"
+bias = "far-right"
+type = "fringe"
+country = "US"
+note = "Conspiracy-prone; far-right"
+
+[[sources]]
+name = "Daily Wire"
+url = "https://www.dailywire.com/feeds/rss.xml"
+bias = "right"
+type = "fringe"
+country = "US"
+note = "Conservative; Ben Shapiro outlet"
+
+[[sources]]
+name = "Jacobin"
+url = "https://jacobin.com/feed/"
+bias = "far-left"
+type = "fringe"
+country = "US"
+note = "Socialist perspective"
+
+[[sources]]
+name = "Truthout"
+url = "https://truthout.org/feeds/all/"
+bias = "far-left"
+type = "fringe"
+country = "US"
+note = "Progressive/activist journalism"
+
+[[sources]]
+name = "Zero Hedge"
+url = "https://feeds.feedburner.com/zerohedge/feed"
+bias = "right"
+type = "fringe"
+country = "US"
+note = "Financial/libertarian; conspiracy-prone"
+
+[[sources]]
+name = "RT (Russia Today)"
+url = "https://www.rt.com/rss/"
+bias = "center"
+type = "fringe"
+country = "Russia"
+note = "Russian state propaganda; useful for Kremlin perspective"
+
+[[sources]]
+name = "OANN"
+url = "https://www.oann.com/feed/"
+bias = "far-right"
+type = "fringe"
+country = "US"
+note = "One America News; pro-Trump"
+
+[[sources]]
+name = "CounterPunch"
+url = "https://www.counterpunch.org/feed/"
+bias = "far-left"
+type = "fringe"
+country = "US"
+note = "Radical left perspective"
