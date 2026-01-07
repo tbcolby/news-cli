@@ -53,6 +53,16 @@ enum Commands {
         #[arg(short, long, default_value = "48")]
         hours: i64,
     },
+    
+    /// Search articles by keyword
+    Search {
+        /// Search term
+        query: String,
+        
+        /// Number of hours to search (default: 48)
+        #[arg(short, long, default_value = "48")]
+        hours: i64,
+    },
 }
 
 fn get_db_path() -> PathBuf {
@@ -218,6 +228,29 @@ fn main() -> Result<()> {
                     println!("  [{}] {}", article.source_name, article.title);
                 }
                 println!();
+            }
+        }
+        
+        Commands::Search { query, hours } => {
+            let articles = db.get_recent_articles(hours)?;
+            let query_lower = query.to_lowercase();
+            
+            let matches: Vec<_> = articles.into_iter()
+                .filter(|a| a.title.to_lowercase().contains(&query_lower))
+                .collect();
+            
+            if matches.is_empty() {
+                println!("No articles found matching '{}'", query);
+                return Ok(());
+            }
+            
+            println!("=== SEARCH RESULTS: '{}' ({} matches) ===\n", query, matches.len());
+            
+            for article in &matches {
+                println!("[{}] ({})", article.source_name, article.source_bias);
+                println!("{}", article.title);
+                println!("{}", article.url);
+                println!("Published: {}\n", article.published_at.format("%Y-%m-%d %H:%M"));
             }
         }
     }
