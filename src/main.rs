@@ -29,6 +29,10 @@ enum Commands {
         /// Number of hours to look back (default: 24)
         #[arg(short, long, default_value = "24")]
         hours: i64,
+        
+        /// Fetch only from specific categories (comma-separated: tech,science)
+        #[arg(short, long)]
+        categories: Option<String>,
     },
     
     /// Show daily digest with bias analysis
@@ -62,6 +66,10 @@ enum Commands {
         /// Number of hours to search (default: 48)
         #[arg(short, long, default_value = "48")]
         hours: i64,
+        
+        /// Search only in specific categories (comma-separated)
+        #[arg(short, long)]
+        categories: Option<String>,
     },
     
     /// Clean up old articles to save space
@@ -73,6 +81,9 @@ enum Commands {
     
     /// Show database statistics
     Stats,
+    
+    /// List all available categories
+    Categories,
 }
 
 fn get_db_path() -> PathBuf {
@@ -108,11 +119,22 @@ fn main() -> Result<()> {
     let sources_config = SourcesConfig::load(sources_path.to_str().unwrap())?;
 
     match cli.command {
-        Commands::Fetch { hours } => {
-            println!("Fetching news from {} sources...\n", sources_config.sources.len());
+        Commands::Fetch { hours, categories } => {
+            // Filter sources by category if specified
+            let sources_to_fetch: Vec<_> = if let Some(cats) = categories {
+                let cat_list: Vec<&str> = cats.split(',').map(|s| s.trim()).collect();
+                sources_config.sources.iter()
+                    .filter(|s| cat_list.iter().any(|cat| s.categories.contains(&cat.to_string())))
+                    .cloned()
+                    .collect()
+            } else {
+                sources_config.sources.clone()
+            };
+            
+            println!("Fetching news from {} sources...\n", sources_to_fetch.len());
             
             let fetcher = Fetcher::new();
-            let results = fetcher.fetch_all(&sources_config.sources);
+            let results = fetcher.fetch_all(&sources_to_fetch);
             
             let mut total_articles = 0;
             let mut errors = 0;
@@ -248,9 +270,24 @@ fn main() -> Result<()> {
             }
         }
         
-        Commands::Search { query, hours } => {
+        Commands::Search { query, hours, categories } => {
             let articles = db.get_recent_articles(hours)?;
             let query_lower = query.to_lowercase();
+            
+            // Filter by categories if specified
+            let articles: Vec<_> = if let Some(cats) = categories {
+                let cat_list: Vec<&str> = cats.split(',').map(|s| s.trim()).collect();
+                // We need to check source categories - filter by source name
+                let category_sources: Vec<String> = sources_config.sources.iter()
+                    .filter(|s| cat_list.iter().any(|cat| s.categories.contains(&cat.to_string())))
+                    .map(|s| s.name.clone())
+                    .collect();
+                articles.into_iter()
+                    .filter(|a| category_sources.contains(&a.source_name))
+                    .collect()
+            } else {
+                articles
+            };
             
             let matches: Vec<_> = articles.into_iter()
                 .filter(|a| a.title.to_lowercase().contains(&query_lower))
@@ -287,6 +324,19 @@ fn main() -> Result<()> {
             println!("Articles: {}", articles);
             println!("Clusters: {}", clusters);
             println!("Database size: {:.2} MB", size as f64 / 1_024_000.0);
+        }
+        
+        Commands::Categories => {
+            let categories = sources_config.get_categories();
+            println!("=== AVAILABLE CATEGORIES ===\n");
+            for cat in &categories {
+                let sources = sources_config.get_by_category(cat);
+                println!("{}: {} sources", cat, sources.len());
+            }
+            println!("\nTotal categories: {}", categories.len());
+            println!("\nUsage:");
+            println!("  news fetch --categories tech,science");
+            println!("  news search \"quantum\" --categories science");
         }
     }
 

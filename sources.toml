@@ -1,6 +1,7 @@
-# News Sources Configuration
-# bias: "left" | "center-left" | "center" | "center-right" | "right" | "far-left" | "far-right"
-# type: "mainstream" | "independent" | "state-media" | "wire-service" | "fringe"
+# Multi-Category News Sources Configuration
+# Categories: news, politics, tech, science, business, finance, security, privacy, climate, health, culture, sports
+
+# === WIRE SERVICES & MAJOR NEWS ===
 
 [[sources]]
 name = "Associated Press"
@@ -8,6 +9,7 @@ url = "https://feeds.apnews.com/rss/topnews"
 bias = "center"
 type = "wire-service"
 country = "US"
+categories = ["news", "politics"]
 
 [[sources]]
 name = "Reuters"
@@ -15,13 +17,15 @@ url = "https://feeds.reuters.com/reuters/topNews"
 bias = "center"
 type = "wire-service"
 country = "US"
+categories = ["news", "politics", "business"]
 
 [[sources]]
 name = "BBC News"
 url = "http://feeds.bbci.co.uk/news/rss.xml"
 bias = "center"
 type = "mainstream"
-country = "UK"
+country = "US"
+categories = ["news", "politics"]
 
 [[sources]]
 name = "NPR"
@@ -29,6 +33,7 @@ url = "https://feeds.npr.org/1001/rss.xml"
 bias = "center-left"
 type = "mainstream"
 country = "US"
+categories = ["news", "politics", "culture"]
 
 [[sources]]
 name = "The Guardian"
@@ -36,6 +41,7 @@ url = "https://www.theguardian.com/world/rss"
 bias = "left"
 type = "mainstream"
 country = "UK"
+categories = ["news", "politics", "climate"]
 
 [[sources]]
 name = "Wall Street Journal"
@@ -43,6 +49,7 @@ url = "https://feeds.a.dj.com/rss/RSSWorldNews.xml"
 bias = "center-right"
 type = "mainstream"
 country = "US"
+categories = ["news", "business", "finance"]
 
 [[sources]]
 name = "The Hill"
@@ -50,6 +57,17 @@ url = "https://thehill.com/news/feed/"
 bias = "center"
 type = "mainstream"
 country = "US"
+categories = ["news", "politics"]
+
+[[sources]]
+name = "Axios"
+url = "https://api.axios.com/feed/"
+bias = "center"
+type = "mainstream"
+country = "US"
+categories = ["news", "politics", "tech", "business"]
+
+# === INTERNATIONAL ===
 
 [[sources]]
 name = "Al Jazeera"
@@ -57,6 +75,7 @@ url = "https://www.aljazeera.com/xml/rss/all.xml"
 bias = "center"
 type = "state-media"
 country = "Qatar"
+categories = ["news", "politics"]
 note = "State-funded; Qatari government perspective"
 
 [[sources]]
@@ -65,6 +84,7 @@ url = "https://rss.dw.com/rdf/rss-en-all"
 bias = "center-left"
 type = "state-media"
 country = "Germany"
+categories = ["news", "politics"]
 note = "Public broadcaster"
 
 [[sources]]
@@ -73,7 +93,10 @@ url = "https://www.france24.com/en/rss"
 bias = "center"
 type = "state-media"
 country = "France"
+categories = ["news", "politics"]
 note = "French government funded"
+
+# === INVESTIGATIVE & INDEPENDENT ===
 
 [[sources]]
 name = "ProPublica"
@@ -81,6 +104,7 @@ url = "https://www.propublica.org/feeds/propublica/main"
 bias = "center-left"
 type = "independent"
 country = "US"
+categories = ["news", "politics"]
 note = "Investigative journalism"
 
 [[sources]]
@@ -89,13 +113,7 @@ url = "https://theintercept.com/feed/?rss"
 bias = "left"
 type = "independent"
 country = "US"
-
-[[sources]]
-name = "Axios"
-url = "https://api.axios.com/feed/"
-bias = "center"
-type = "mainstream"
-country = "US"
+categories = ["news", "politics", "security", "privacy"]
 
 [[sources]]
 name = "Democracy Now"
@@ -103,6 +121,7 @@ url = "https://www.democracynow.org/democracynow.rss"
 bias = "left"
 type = "independent"
 country = "US"
+categories = ["news", "politics"]
 
 [[sources]]
 name = "Common Dreams"
@@ -110,8 +129,9 @@ url = "https://www.commondreams.org/feeds/feed.rss"
 bias = "left"
 type = "independent"
 country = "US"
+categories = ["news", "politics", "climate"]
 
-# === FRINGE SOURCES (Sometimes break stories, mostly garbage) ===
+# === FRINGE POLITICAL ===
 
 [[sources]]
 name = "Breitbart"
@@ -119,6 +139,7 @@ url = "https://feeds.feedburner.com/breitbart"
 bias = "far-right"
 type = "fringe"
 country = "US"
+categories = ["news", "politics"]
 note = "Far-right perspective; occasionally breaks conservative stories"
 
 [[sources]]
@@ -127,6 +148,7 @@ url = "https://www.thegatewaypundit.com/feed/"
 bias = "far-right"
 type = "fringe"
 country = "US"
+categories = ["news", "politics"]
 note = "Conspiracy-prone; far-right"
 
 [[sources]]
@@ -135,39 +157,8 @@ url = "https://www.dailywire.com/feeds/rss.xml"
 bias = "right"
 type = "fringe"
 country = "US"
+categories = ["news", "politics", "culture"]
 note = "Conservative; Ben Shapiro outlet"
-
-[[sources]]
-name = "Jacobin"
-url = "https://jacobin.com/feed/"
-bias = "far-left"
-type = "fringe"
-country = "US"
-note = "Socialist perspective"
-
-[[sources]]
-name = "Truthout"
-url = "https://truthout.org/feeds/all/"
-bias = "far-left"
-type = "fringe"
-country = "US"
-note = "Progressive/activist journalism"
-
-[[sources]]
-name = "Zero Hedge"
-url = "https://feeds.feedburner.com/zerohedge/feed"
-bias = "right"
-type = "fringe"
-country = "US"
-note = "Financial/libertarian; conspiracy-prone"
-
-[[sources]]
-name = "RT (Russia Today)"
-url = "https://www.rt.com/rss/"
-bias = "center"
-type = "fringe"
-country = "Russia"
-note = "Russian state propaganda; useful for Kremlin perspective"
 
 [[sources]]
 name = "OANN"
@@ -175,7 +166,17 @@ url = "https://www.oann.com/feed/"
 bias = "far-right"
 type = "fringe"
 country = "US"
+categories = ["news", "politics"]
 note = "One America News; pro-Trump"
+
+[[sources]]
+name = "Jacobin"
+url = "https://jacobin.com/feed/"
+bias = "far-left"
+type = "fringe"
+country = "US"
+categories = ["news", "politics"]
+note = "Socialist perspective"
 
 [[sources]]
 name = "CounterPunch"
@@ -183,4 +184,238 @@ url = "https://www.counterpunch.org/feed/"
 bias = "far-left"
 type = "fringe"
 country = "US"
+categories = ["news", "politics"]
 note = "Radical left perspective"
+
+[[sources]]
+name = "RT (Russia Today)"
+url = "https://www.rt.com/rss/"
+bias = "center"
+type = "fringe"
+country = "Russia"
+categories = ["news", "politics"]
+note = "Russian state propaganda; useful for Kremlin perspective"
+
+# === TECHNOLOGY ===
+
+[[sources]]
+name = "Ars Technica"
+url = "https://feeds.arstechnica.com/arstechnica/index"
+bias = "center"
+type = "mainstream"
+country = "US"
+categories = ["tech", "science", "security"]
+
+[[sources]]
+name = "The Verge"
+url = "https://www.theverge.com/rss/index.xml"
+bias = "center-left"
+type = "mainstream"
+country = "US"
+categories = ["tech", "culture"]
+
+[[sources]]
+name = "TechCrunch"
+url = "https://techcrunch.com/feed/"
+bias = "center"
+type = "mainstream"
+country = "US"
+categories = ["tech", "business"]
+
+[[sources]]
+name = "Hacker News"
+url = "https://hnrss.org/frontpage"
+bias = "center"
+type = "independent"
+country = "US"
+categories = ["tech", "science"]
+
+[[sources]]
+name = "MIT Technology Review"
+url = "https://www.technologyreview.com/feed/"
+bias = "center"
+type = "mainstream"
+country = "US"
+categories = ["tech", "science"]
+
+[[sources]]
+name = "Wired"
+url = "https://www.wired.com/feed/rss"
+bias = "center-left"
+type = "mainstream"
+country = "US"
+categories = ["tech", "science", "culture"]
+
+# === SCIENCE ===
+
+[[sources]]
+name = "Quanta Magazine"
+url = "https://www.quantamagazine.org/feed/"
+bias = "center"
+type = "independent"
+country = "US"
+categories = ["science", "tech"]
+note = "Math, physics, computer science"
+
+[[sources]]
+name = "Science Daily"
+url = "https://www.sciencedaily.com/rss/all.xml"
+bias = "center"
+type = "mainstream"
+country = "US"
+categories = ["science", "health"]
+
+[[sources]]
+name = "Phys.org"
+url = "https://phys.org/rss-feed/"
+bias = "center"
+type = "mainstream"
+country = "US"
+categories = ["science"]
+
+[[sources]]
+name = "Nature News"
+url = "https://www.nature.com/nature.rss"
+bias = "center"
+type = "mainstream"
+country = "UK"
+categories = ["science", "health"]
+
+[[sources]]
+name = "Scientific American"
+url = "https://www.scientificamerican.com/feed/"
+bias = "center-left"
+type = "mainstream"
+country = "US"
+categories = ["science", "health", "climate"]
+
+# === BUSINESS & FINANCE ===
+
+[[sources]]
+name = "Bloomberg"
+url = "https://www.bloomberg.com/feed/"
+bias = "center"
+type = "mainstream"
+country = "US"
+categories = ["business", "finance"]
+
+[[sources]]
+name = "Financial Times"
+url = "https://www.ft.com/?format=rss"
+bias = "center-right"
+type = "mainstream"
+country = "UK"
+categories = ["business", "finance"]
+
+[[sources]]
+name = "MarketWatch"
+url = "https://www.marketwatch.com/rss/"
+bias = "center"
+type = "mainstream"
+country = "US"
+categories = ["finance"]
+
+[[sources]]
+name = "Zero Hedge"
+url = "https://feeds.feedburner.com/zerohedge/feed"
+bias = "right"
+type = "fringe"
+country = "US"
+categories = ["finance", "politics"]
+note = "Financial/libertarian; conspiracy-prone"
+
+# === SECURITY & PRIVACY ===
+
+[[sources]]
+name = "Krebs on Security"
+url = "https://krebsonsecurity.com/feed/"
+bias = "center"
+type = "independent"
+country = "US"
+categories = ["security", "tech"]
+
+[[sources]]
+name = "Schneier on Security"
+url = "https://www.schneier.com/blog/atom.xml"
+bias = "center"
+type = "independent"
+country = "US"
+categories = ["security", "privacy", "tech"]
+
+[[sources]]
+name = "EFF (Electronic Frontier Foundation)"
+url = "https://www.eff.org/rss/updates.xml"
+bias = "center-left"
+type = "independent"
+country = "US"
+categories = ["privacy", "security", "tech", "politics"]
+
+[[sources]]
+name = "The Record (Recorded Future)"
+url = "https://therecord.media/feed"
+bias = "center"
+type = "mainstream"
+country = "US"
+categories = ["security", "tech"]
+
+# === CLIMATE & ENVIRONMENT ===
+
+[[sources]]
+name = "Inside Climate News"
+url = "https://insideclimatenews.org/feed/"
+bias = "center-left"
+type = "independent"
+country = "US"
+categories = ["climate", "science"]
+
+[[sources]]
+name = "Climate Central"
+url = "https://www.climatecentral.org/feed"
+bias = "center"
+type = "independent"
+country = "US"
+categories = ["climate", "science"]
+
+[[sources]]
+name = "Grist"
+url = "https://grist.org/feed/"
+bias = "left"
+type = "independent"
+country = "US"
+categories = ["climate", "science"]
+
+# === HEALTH & MEDICINE ===
+
+[[sources]]
+name = "STAT News"
+url = "https://www.statnews.com/feed/"
+bias = "center"
+type = "mainstream"
+country = "US"
+categories = ["health", "science"]
+
+[[sources]]
+name = "MedPage Today"
+url = "https://www.medpagetoday.com/rss/breaking-news.xml"
+bias = "center"
+type = "mainstream"
+country = "US"
+categories = ["health"]
+
+# === CULTURE ===
+
+[[sources]]
+name = "Pitchfork"
+url = "https://pitchfork.com/rss/reviews/albums/"
+bias = "center-left"
+type = "mainstream"
+country = "US"
+categories = ["culture"]
+
+[[sources]]
+name = "The Quietus"
+url = "https://thequietus.com/feed"
+bias = "center-left"
+type = "independent"
+country = "UK"
+categories = ["culture"]

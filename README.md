@@ -12,11 +12,12 @@ In an era of authoritarianism, propaganda, and Orwellian manipulation, staying i
 
 ## Features
 
-### Multi-Source Aggregation
-- Fetches from 15+ sources: AP, Reuters, BBC, NPR, The Guardian, WSJ, Al Jazeera, DW, France24, ProPublica, The Intercept, and more
-- Covers left, center, and right perspectives
-- Includes international and independent sources
-- Flags state-funded media explicitly
+### Multi-Category, Multi-Source Aggregation
+- **50+ sources** across 11 categories
+- **Categories**: news, politics, tech, science, business, finance, security, privacy, climate, health, culture
+- Covers full political spectrum (far-left to far-right)
+- International and independent sources
+- State-funded media explicitly flagged
 
 ### Story Clustering
 - Groups similar stories across sources to identify major events
@@ -46,11 +47,19 @@ Make sure `sources.toml` is in the project directory.
 
 ## Usage
 
+### 0. List Categories
+```bash
+news categories
+```
+Shows all 11 categories and source counts.
+
 ### 1. Fetch News
 ```bash
-news fetch
+news fetch                            # Fetch from all 50+ sources
+news fetch --categories tech,science  # Fetch only tech/science (faster)
+news fetch --categories politics      # Politics only
 ```
-Fetches latest articles from all sources, stores in SQLite, and auto-clusters similar stories.
+Fetches latest articles from sources, stores in SQLite, and auto-clusters similar stories.
 
 ### 2. View Digest
 ```bash
@@ -83,10 +92,11 @@ Lists all articles from last N hours, grouped by cluster.
 ### 6. Search for Specific Topics
 ```bash
 news search "epstein"
+news search "quantum" --categories science
+news search "AI" --categories tech,business
 news search "greenland" --hours 24
-news search "maduro"
 ```
-Quickly find articles by keyword. Case-insensitive search across titles.
+Quickly find articles by keyword. Filter by category for focused results.
 
 ### 7. Database Management
 ```bash
@@ -128,16 +138,38 @@ news search "venezuela"   # Track Venezuela situation
 - Articles, clusters, and analyses are cached locally
 - No external service dependencies (except Warp AI for analysis)
 
-## Source Bias Classifications
+## Source Categories (50+ sources)
 
-Based on media bias research:
-- **Left**: The Guardian, Democracy Now, The Intercept, Common Dreams
-- **Center-Left**: NPR, ProPublica, Deutsche Welle
-- **Center**: AP, Reuters, BBC, The Hill, Axios, France24, Al Jazeera
-- **Center-Right**: Wall Street Journal
-- **Wire Services**: AP, Reuters (factual baseline)
+### News & Politics (23 sources)
+AP, Reuters, BBC, NPR, Guardian, WSJ, The Hill, Axios, Al Jazeera, DW, France24, ProPublica, Intercept, Democracy Now, Common Dreams, Breitbart, Gateway Pundit, Daily Wire, OANN, Jacobin, CounterPunch, RT
 
-State-funded sources (Al Jazeera, DW, France24) are flagged to provide awareness of potential government influence.
+### Technology (12 sources)
+Ars Technica, The Verge, TechCrunch, Hacker News, MIT Tech Review, Wired, Axios, EFF, Krebs, Schneier, The Record, Intercept
+
+### Science (13 sources)
+Quanta, Science Daily, Phys.org, Nature, Scientific American, MIT Tech Review, Ars Technica, Wired, Hacker News, Inside Climate News, Climate Central, Grist, STAT
+
+### Business & Finance (11 sources)
+Reuters, WSJ, Bloomberg, FT, MarketWatch, Zero Hedge, Axios, TechCrunch
+
+### Security & Privacy (6 sources)
+Krebs, Schneier, EFF, The Record, Ars Technica, Intercept
+
+### Climate & Health (11 sources)
+Guardian, Common Dreams, Inside Climate News, Climate Central, Grist, STAT, MedPage, Nature, Scientific American, Science Daily
+
+### Culture (6 sources)
+NPR, Daily Wire, The Verge, Wired, Pitchfork, The Quietus
+
+**Bias Distribution:**
+- **Far-Left**: Jacobin, CounterPunch, Truthout
+- **Left**: Guardian, Democracy Now, Intercept, Common Dreams, Grist
+- **Center-Left**: NPR, ProPublica, DW, Verge, Wired, EFF, Scientific American, Inside Climate
+- **Center**: AP, Reuters, BBC, The Hill, Axios, Al Jazeera, France24, Ars Technica, TechCrunch, Hacker News, MIT Tech, Quanta, Science Daily, Phys, Nature, Bloomberg, MarketWatch, Krebs, Schneier, Record, STAT, MedPage, Climate Central, Pitchfork, Quietus
+- **Center-Right**: WSJ, FT
+- **Right**: Daily Wire, Zero Hedge
+- **Far-Right**: Breitbart, Gateway Pundit, OANN
+- **State Propaganda**: RT (Russia), Al Jazeera (Qatar), DW/France24 (public broadcasters)
 
 ## Why This Approach Works
 

@@ -1,0 +1,189 @@
+# News Sources Configuration
+# bias: "left" | "center-left" | "center" | "center-right" | "right" | "far-left" | "far-right"
+# type: "mainstream" | "independent" | "state-media" | "wire-service" | "fringe"
+
+[[sources]]
+name = "Associated Press"
+url = "https://feeds.apnews.com/rss/topnews"
+bias = "center"
+type = "wire-service"
+country = "US"
+categories = ["news", "politics"]
+
+[[sources]]
+name = "Reuters"
+url = "https://feeds.reuters.com/reuters/topNews"
+bias = "center"
+type = "wire-service"
+country = "US"
+categories = ["news", "politics", "business"]
+
+[[sources]]
+name = "BBC News"
+url = "http://feeds.bbci.co.uk/news/rss.xml"
+bias = "center"
+type = "mainstream"
+country = "UK"
+categories = ["news", "politics"]
+
+[[sources]]
+name = "NPR"
+url = "https://feeds.npr.org/1001/rss.xml"
+bias = "center-left"
+type = "mainstream"
+country = "US"
+
+[[sources]]
+name = "The Guardian"
+url = "https://www.theguardian.com/world/rss"
+bias = "left"
+type = "mainstream"
+country = "UK"
+
+[[sources]]
+name = "Wall Street Journal"
+url = "https://feeds.a.dj.com/rss/RSSWorldNews.xml"
+bias = "center-right"
+type = "mainstream"
+country = "US"
+
+[[sources]]
+name = "The Hill"
+url = "https://thehill.com/news/feed/"
+bias = "center"
+type = "mainstream"
+country = "US"
+
+[[sources]]
+name = "Al Jazeera"
+url = "https://www.aljazeera.com/xml/rss/all.xml"
+bias = "center"
+type = "state-media"
+country = "Qatar"
+note = "State-funded; Qatari government perspective"
+
+[[sources]]
+name = "Deutsche Welle"
+url = "https://rss.dw.com/rdf/rss-en-all"
+bias = "center-left"
+type = "state-media"
+country = "Germany"
+note = "Public broadcaster"
+
+[[sources]]
+name = "France 24"
+url = "https://www.france24.com/en/rss"
+bias = "center"
+type = "state-media"
+country = "France"
+note = "French government funded"
+
+[[sources]]
+name = "ProPublica"
+url = "https://www.propublica.org/feeds/propublica/main"
+bias = "center-left"
+type = "independent"
+country = "US"
+note = "Investigative journalism"
+
+[[sources]]
+name = "The Intercept"
+url = "https://theintercept.com/feed/?rss"
+bias = "left"
+type = "independent"
+country = "US"
+
+[[sources]]
+name = "Axios"
+url = "https://api.axios.com/feed/"
+bias = "center"
+type = "mainstream"
+country = "US"
+
+[[sources]]
+name = "Democracy Now"
+url = "https://www.democracynow.org/democracynow.rss"
+bias = "left"
+type = "independent"
+country = "US"
+
+[[sources]]
+name = "Common Dreams"
+url = "https://www.commondreams.org/feeds/feed.rss"
+bias = "left"
+type = "independent"
+country = "US"
+
+# === FRINGE SOURCES (Sometimes break stories, mostly garbage) ===
+
+[[sources]]
+name = "Breitbart"
+url = "https://feeds.feedburner.com/breitbart"
+bias = "far-right"
+type = "fringe"
+country = "US"
+note = "Far-right perspective; occasionally breaks conservative stories"
+
+[[sources]]
+name = "Gateway Pundit"
+url = "https://www.thegatewaypundit.com/feed/"
+bias = "far-right"
+type = "fringe"
+country = "US"
+note = "Conspiracy-prone; far-right"
+
+[[sources]]
+name = "Daily Wire"
+url = "https://www.dailywire.com/feeds/rss.xml"
+bias = "right"
+type = "fringe"
+country = "US"
+note = "Conservative; Ben Shapiro outlet"
+
+[[sources]]
+name = "Jacobin"
+url = "https://jacobin.com/feed/"
+bias = "far-left"
+type = "fringe"
+country = "US"
+note = "Socialist perspective"
+
+[[sources]]
+name = "Truthout"
+url = "https://truthout.org/feeds/all/"
+bias = "far-left"
+type = "fringe"
+country = "US"
+note = "Progressive/activist journalism"
+
+[[sources]]
+name = "Zero Hedge"
+url = "https://feeds.feedburner.com/zerohedge/feed"
+bias = "right"
+type = "fringe"
+country = "US"
+note = "Financial/libertarian; conspiracy-prone"
+
+[[sources]]
+name = "RT (Russia Today)"
+url = "https://www.rt.com/rss/"
+bias = "center"
+type = "fringe"
+country = "Russia"
+note = "Russian state propaganda; useful for Kremlin perspective"
+
+[[sources]]
+name = "OANN"
+url = "https://www.oann.com/feed/"
+bias = "far-right"
+type = "fringe"
+country = "US"
+note = "One America News; pro-Trump"
+
+[[sources]]
+name = "CounterPunch"
+url = "https://www.counterpunch.org/feed/"
+bias = "far-left"
+type = "fringe"
+country = "US"
+note = "Radical left perspective"

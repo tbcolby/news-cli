@@ -10,6 +10,8 @@ pub struct Source {
     #[serde(rename = "type")]
     pub source_type: String,
     pub country: String,
+    #[serde(default)]
+    pub categories: Vec<String>,
     pub note: Option<String>,
 }
 
@@ -37,5 +39,22 @@ impl SourcesConfig {
             .iter()
             .filter(|s| s.source_type == source_type)
             .collect()
+    }
+    
+    pub fn get_by_category(&self, category: &str) -> Vec<&Source> {
+        self.sources
+            .iter()
+            .filter(|s| s.categories.contains(&category.to_string()))
+            .collect()
+    }
+    
+    pub fn get_categories(&self) -> Vec<String> {
+        let mut categories: Vec<String> = self.sources
+            .iter()
+            .flat_map(|s| s.categories.clone())
+            .collect();
+        categories.sort();
+        categories.dedup();
+        categories
     }
 }
